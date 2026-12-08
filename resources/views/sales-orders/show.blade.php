@@ -57,7 +57,7 @@
                             <th>Kode</th>
                             <th>Deskripsi Produk</th>
                             <th class="text-right">Qty</th>
-                            <th class="text-right">Konversi</th>
+                            <th class="text-right">Jumlah Karton (KRT)</th>
                             <th class="text-right">Harga Satuan</th>
                             <th class="text-right">Subtotal DPP</th>
                             <th class="text-right">Berat (kg)</th>

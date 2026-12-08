@@ -170,7 +170,24 @@ function initSalesOrderForm() {
         summaryCostRatio.textContent = `${formatDecimal(costRatio)}%`;
     }
 
+    function syncProductSelectOptions() {
+        const selects = Array.from(itemsBody.querySelectorAll('.item-product-select'));
+        const selectedValues = selects.map((select) => select.value).filter((val) => val !== '');
+
+        selects.forEach((select) => {
+            const currentValue = select.value;
+            Array.from(select.options).forEach((option) => {
+                if (option.value === '') {
+                    option.disabled = false;
+                    return;
+                }
+                option.disabled = option.value !== currentValue && selectedValues.includes(option.value);
+            });
+        });
+    }
+
     function recalculateAll() {
+        syncProductSelectOptions();
         const rows = Array.from(itemsBody.querySelectorAll('.order-item-row'));
         let totalDpp = 0;
         let totalWeightKg = 0;

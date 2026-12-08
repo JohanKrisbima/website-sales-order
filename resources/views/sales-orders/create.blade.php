@@ -86,14 +86,14 @@
                 </div>
 
                 <div class="so-table-wrap">
-                    <table class="so-table">
+                    <table class="so-table so-table-items">
                         <thead>
                             <tr>
                                 <th class="text-center">#</th>
                                 <th>Produk</th>
                                 <th>Qty</th>
                                 <th class="text-center">Satuan</th>
-                                <th class="text-right">Konversi KRT</th>
+                                <th class="text-right">Jumlah Karton (KRT)</th>
                                 <th class="text-right">Harga Satuan</th>
                                 <th class="text-right">Subtotal DPP</th>
                                 <th class="text-right">Berat (kg)</th>
@@ -220,7 +220,7 @@
         <template id="order-item-row-template">
             <tr class="order-item-row">
                 <td class="text-center row-index tabular-nums text-slate-600 font-medium">1</td>
-                <td class="min-w-64">
+                <td class="col-product">
                     <select class="glass-input item-product-select" required>
                         <option value="">-- Pilih Produk --</option>
                         @foreach ($products as $product)
@@ -230,7 +230,7 @@
                         @endforeach
                     </select>
                 </td>
-                <td class="w-28">
+                <td class="col-qty">
                     <input
                         type="number"
                         min="1"

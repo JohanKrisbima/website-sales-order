@@ -9,13 +9,11 @@
 
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
-    <body class="app-canvas antialiased">
-        <main class="min-h-screen flex items-center justify-center p-4 sm:p-6">
-            {{ $slot }}
-        </main>
+    <body class="login-split-body antialiased">
+        {{ $slot }}
     </body>
 </html>

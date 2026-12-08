@@ -1,5 +1,8 @@
 <?php
 
+use App\Http\Controllers\CustomerController;
+use App\Http\Controllers\ExpeditionController;
+use App\Http\Controllers\ProductController;
 use App\Http\Controllers\SalesOrderController;
 use Illuminate\Support\Facades\Route;
 
@@ -16,6 +19,10 @@ Route::middleware('auth')->group(function () {
         ->name('sales-orders.store');
     Route::get('/sales-orders/{salesOrder}', [SalesOrderController::class, 'show'])
         ->name('sales-orders.show');
+
+    Route::resource('customers', CustomerController::class)->except(['show']);
+    Route::resource('products', ProductController::class)->except(['show']);
+    Route::resource('expeditions', ExpeditionController::class)->except(['show']);
 });
 
 require __DIR__.'/auth.php';

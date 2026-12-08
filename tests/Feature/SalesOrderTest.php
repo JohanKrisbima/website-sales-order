@@ -74,4 +74,26 @@ class SalesOrderTest extends TestCase
             'expedition_ids',
         ]);
     }
+
+    public function test_store_rejects_duplicate_product_items(): void
+    {
+        $this->seed(DatabaseSeeder::class);
+        $user = User::query()->where('email', 'admin@example.com')->firstOrFail();
+        $customer = Customer::query()->firstOrFail();
+        $product = Product::query()->firstOrFail();
+        $expedition = Expedition::query()->firstOrFail();
+
+        $response = $this->actingAs($user)->post('/sales-orders', [
+            'order_date' => '2026-12-08',
+            'customer_id' => $customer->id,
+            'items' => [
+                ['product_id' => $product->id, 'qty' => 10],
+                ['product_id' => $product->id, 'qty' => 20],
+            ],
+            'expedition_ids' => [$expedition->id],
+        ]);
+
+        $response->assertSessionHasErrors(['items.0.product_id', 'items.1.product_id']);
+        $this->assertDatabaseCount('sales_orders', 0);
+    }
 }
