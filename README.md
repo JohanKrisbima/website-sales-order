@@ -7,17 +7,18 @@ Aplikasi web internal berbasis Laravel untuk mencatat Surat Pesanan (SP) pelangg
 - **Autentikasi Pengguna:** Halaman login (`/login`) dengan session guard Laravel.
 - **Daftar Surat Pesanan (`/sales-orders`):** Riwayat SP lengkap dengan total DPP, berat, kubikasi, rute ekspedisi, total biaya ekspedisi, dan Cost Ratio.
 - **Input Surat Pesanan (`/sales-orders/create`):**
-    - Tabel dinamis baris produk (tambah/hapus baris) dengan badge satuan otomatis (`BTL`/`DOS`).
-    - Kalkulasi _real-time_ di sisi klien (ES Module) yang identik dengan perhitungan backend.
+    - Tabel dinamis baris produk (tambah/hapus baris) dengan badge satuan otomatis (`BTL`/`DOS`) serta validasi anti-duplikasi produk.
+    - Kalkulasi *real-time* di sisi klien (ES Module) yang identik dengan perhitungan backend.
     - Simulasi multi-ekspedisi transit dengan pemilihan otomatis tarif terbesar (`max(cost_kg, cost_m3)`) untuk ekspedisi yang memiliki dua jenis tarif.
-- **Detail Surat Pesanan (`/sales-orders/{id}`):** Rincian item, konversi karton, perhitungan per ekspedisi transit, serta ringkasan Cost Ratio.
+- **Detail Surat Pesanan (`/sales-orders/{id}`):** Rincian item, jumlah karton hasil konversi, perhitungan per ekspedisi transit, serta ringkasan Cost Ratio.
+- **Master Data CRUD (`/customers`, `/products`, `/expeditions`):** Pengelolaan data Customer, Produk, dan Ekspedisi.
 
 ## Persyaratan Sistem
 
 - PHP >= 8.3
 - Composer
 - Node.js & npm
-- MySQL / PostgreSQL
+- PostgreSQL / MySQL
 
 ## Panduan Instalasi
 
@@ -28,23 +29,43 @@ Aplikasi web internal berbasis Laravel untuk mencatat Surat Pesanan (SP) pelangg
     cd website-sales-order
     ```
 
-2. **Install dependensi backend dan frontend:**
+2. **Install dependensi backend (PHP) dan frontend (JS/CSS):**
 
     ```bash
     composer install
     npm install
     ```
 
-3. **Konfigurasi environment:**
+3. **Buat dan konfigurasi file environment (`.env`):**
 
+    Salin file template `.env.example` menjadi `.env` (file konfigurasi lokal yang berisi kunci aplikasi dan kredensial database):
+
+    - **Linux / macOS / Git Bash / PowerShell:**
+      ```bash
+      cp .env.example .env
+      ```
+    - **Windows Command Prompt (CMD):**
+      ```cmd
+      copy .env.example .env
+      ```
+
+    Lalu buat *application key* Laravel:
     ```bash
-    cp .env.example .env
     php artisan key:generate
     ```
 
-    Sesuaikan konfigurasi database pada `.env` (default menggunakan SQLite).
+    Buka file `.env` dan sesuaikan koneksi database (contoh untuk PostgreSQL):
+    ```env
+    DB_CONNECTION=pgsql
+    DB_HOST=127.0.0.1
+    DB_PORT=5432
+    DB_DATABASE=website_sales_order
+    DB_USERNAME=postgres
+    DB_PASSWORD=password_anda
+    ```
+    Pastikan database `website_sales_order` sudah dibuat terlebih dahulu di PostgreSQL/MySQL.
 
-4. **Jalankan migrasi dan seeder:**
+4. **Jalankan migrasi tabel dan pengisian data awal (seeder):**
 
     ```bash
     php artisan migrate --seed
@@ -56,17 +77,19 @@ Aplikasi web internal berbasis Laravel untuk mencatat Surat Pesanan (SP) pelangg
     - **Master Produk:** 8 produk sesuai spesifikasi
     - **Master Ekspedisi:** 5 ekspedisi beserta tarif `rate_per_kg` dan `rate_per_m3`
 
-5. **Build aset frontend:**
+5. **Compile aset frontend (Tailwind CSS & JavaScript):**
 
     ```bash
     npm run build
     ```
 
-6. **Jalankan server pengembangan:**
+6. **Jalankan server aplikasi:**
+
     ```bash
     php artisan serve
     ```
-    Akses aplikasi melalui `http://localhost:8000`.
+
+    Buka browser dan akses `http://localhost:8000`, lalu login menggunakan akun default di atas.
 
 ## Pengujian
 
