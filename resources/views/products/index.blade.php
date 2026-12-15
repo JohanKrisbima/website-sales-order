@@ -47,10 +47,10 @@
                                     {{ number_format($product->conversion, 0, ',', '.') }}
                                 </td>
                                 <td class="text-right tabular-nums text-slate-700 whitespace-nowrap">
-                                    {{ number_format($product->weight_kg_per_carton, 3, ',', '.') }}
+                                    {{ rtrim(rtrim(number_format($product->weight_kg_per_carton, 3, ',', '.'), '0'), ',') }}
                                 </td>
                                 <td class="text-right tabular-nums text-slate-700 whitespace-nowrap">
-                                    {{ number_format($product->volume_m3_per_carton, 4, ',', '.') }}
+                                    {{ rtrim(rtrim(number_format($product->volume_m3_per_carton, 4, ',', '.'), '0'), ',') }}
                                 </td>
                                 <td class="text-right tabular-nums font-semibold text-slate-900 whitespace-nowrap">
                                     Rp {{ number_format($product->unit_price, 2, ',', '.') }}

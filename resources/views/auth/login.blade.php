@@ -145,8 +145,7 @@
                         Kendali penuh kalkulasi pesanan &amp; ekspedisi.
                     </h2>
                     <p class="mt-4 text-base text-slate-600 leading-relaxed max-w-xl">
-                        Catat Surat Pesanan pelanggan, konversi kuantitas ke karton, berat, dan kubikasi otomatis, serta hitung Cost Ratio pengiriman multi-ekspedisi dalam satu alur kerja yang presisi.
-                    </p>
+                       Sistem pencatatan pesanan (SP) otomatis yang langsung menghitung jumlah karton, berat, volume barang, ongkos kirim, dan persentase biaya kirimnya
 
                     <div class="login-feature-grid mt-10">
                         <div class="login-feature-item">
